@@ -1,0 +1,31 @@
+{
+  "homepage": "https://xon27.github.io/olm",
+  "name": "recruitment-website",
+  "version": "1.0.0",
+  "description": "Recruitment website with job vacancies and contact form",
+  "private": true,
+  "dependencies": {
+    "@emailjs/browser": "^4.4.1",
+    "bootstrap-icons": "^1.13.1",
+    "framer-motion": "^10.16.16",
+    "gsap": "^3.15.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.20.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.17",
+    "@vitejs/plugin-react": "^4.2.1",
+    "gh-pages": "^6.3.0",
+    "vite": "^5.0.8"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && gh-pages -d dist",
+    "build:hostinger": "vite build",
+    "pack:hostinger": "npm run build:hostinger && powershell -NoProfile -Command \"if (Test-Path hostinger-deploy.zip) { Remove-Item hostinger-deploy.zip -Force }; Compress-Archive -Path dist\\* -DestinationPath hostinger-deploy.zip -Force; Write-Host ''; Write-Host 'Created hostinger-deploy.zip — upload to public_html and extract there.'\""
+  }
+}

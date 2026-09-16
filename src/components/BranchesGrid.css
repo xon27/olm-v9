@@ -1,0 +1,97 @@
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.branch-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.25s ease;
+  border: 1px solid rgba(196, 30, 58, 0.1);
+}
+
+.branch-card:hover {
+  box-shadow: 0 10px 20px rgba(196, 30, 58, 0.14);
+}
+
+.branch-map {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 15px 15px 0 0;
+}
+
+.branch-map iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.branch-content {
+  padding: 2rem;
+}
+
+.branch-content h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.branch-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.branch-address {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.branch-maps-link {
+  color: var(--primary-color);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.branch-maps-link:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .branches-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .branch-map {
+    height: 250px;
+  }
+
+  .branch-content {
+    padding: 1.5rem;
+  }
+
+  .branch-content h3 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .branch-map {
+    height: 200px;
+  }
+}
