@@ -1,5 +1,7 @@
 # Hostinger Deployment Guide
 
+**Recommended:** Keep the project on **GitHub** and deploy the build from **GitHub Actions** (artifact `hostinger-dist`) so every upload uses the same `index.html` + `assets/` set. See [README.md](./README.md).
+
 This guide will help you deploy your React + Vite application to Hostinger hosting.
 
 ## Prerequisites
