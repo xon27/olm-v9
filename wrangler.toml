@@ -1,6 +1,6 @@
-# Static site (Vite build → dist). Used when Cloudflare runs `wrangler deploy`.
 name = "olm-v9"
 compatibility_date = "2024-09-23"
 
+# Static upload only — do not use Wrangler’s Vite auto-config; run `npm run build` first.
 [assets]
 directory = "./dist"

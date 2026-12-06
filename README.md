@@ -81,12 +81,14 @@ In **Workers & Pages → your project → Settings → Builds**:
 | Framework preset | **None** (recommended) or **Vite** |
 | **Build command** | `npm ci && npm run build` |
 | **Build output directory** | `dist` |
-| **Deploy command** | **Leave empty** if the dashboard allows it. Pages should upload `dist` after the build. |
+| **Deploy command** | `npx wrangler deploy --assets=./dist` **or** `npm run cf:deploy` (build + deploy). **Not** plain `npx wrangler deploy`. |
 | Node.js version | **20** |
 
-If Cloudflare forces a deploy command and runs `wrangler deploy`, this repo’s `wrangler.toml` sets `[assets] directory = "./dist"`. Alternative deploy command: `npx wrangler deploy --assets=./dist`.
+**Framework preset must be None** — not “Vite”. Cloudflare’s Vite auto-setup reads the project and fails if it thinks you use Vite 5; this repo uses **Vite 6** in `package-lock.json` but you should still build with `npm run build` and deploy **assets only**.
 
-Do **not** use `wrangler deploy` alone without `--assets=./dist` or `wrangler.toml` `[assets]` — you will get “Missing entry-point to Worker script”.
+On retry, enable **Clear build cache** so Cloudflare does not reuse old `node_modules` with Vite 5.4.21.
+
+Confirm the project watches GitHub **`xon27/olm-v9`** branch **`master`** and the latest commit includes Vite 6 in `package-lock.json`.
 
 `public/` files (including `api/`) are copied to `dist/`, but **Cloudflare Pages does not run PHP** — `/api/apply.php` will not work unless you add a Worker or use a form service. Contact form via Formspree still works from the browser.
 
