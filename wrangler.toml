@@ -1,4 +1,6 @@
-# Cloudflare Pages — static output from Vite (see README for dashboard build settings)
+# Static site (Vite build → dist). Used when Cloudflare runs `wrangler deploy`.
 name = "olm-v9"
 compatibility_date = "2024-09-23"
-pages_build_output_dir = "dist"
+
+[assets]
+directory = "./dist"

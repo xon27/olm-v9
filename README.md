@@ -78,14 +78,19 @@ In **Workers & Pages → your project → Settings → Builds**:
 
 | Setting | Value |
 |---------|--------|
-| Framework preset | **Vite** (or **None** with commands below) |
-| Build command | `npm ci && npm run build` |
-| Build output directory | `dist` |
+| Framework preset | **None** (recommended) or **Vite** |
+| **Build command** | `npm ci && npm run build` |
+| **Build output directory** | `dist` |
+| **Deploy command** | **Leave empty** if the dashboard allows it. Pages should upload `dist` after the build. |
 | Node.js version | **20** |
+
+If Cloudflare forces a deploy command and runs `wrangler deploy`, this repo’s `wrangler.toml` sets `[assets] directory = "./dist"`. Alternative deploy command: `npx wrangler deploy --assets=./dist`.
+
+Do **not** use `wrangler deploy` alone without `--assets=./dist` or `wrangler.toml` `[assets]` — you will get “Missing entry-point to Worker script”.
 
 `public/` files (including `api/`) are copied to `dist/`, but **Cloudflare Pages does not run PHP** — `/api/apply.php` will not work unless you add a Worker or use a form service. Contact form via Formspree still works from the browser.
 
-After changing `package.json`, **commit, push to GitHub**, then **Retry deployment** in Cloudflare.
+After changes, **commit, push to GitHub**, then **Retry deployment** in Cloudflare.
 
 ## Troubleshooting “works on my phone, not others”
 
