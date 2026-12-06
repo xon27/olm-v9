@@ -70,6 +70,23 @@ On the server, copy `api/config.example.php` → `api/config.php` and set:
 
 The old `npm run deploy` targets GitHub Pages at `/olm/`. That path does **not** run PHP; use it only as a preview. Production should stay on Hostinger for apply/resume.
 
+## Cloudflare Pages (GitHub deploy)
+
+Cloudflare’s auto Vite setup requires **Vite 6+** (this project uses Vite 6).
+
+In **Workers & Pages → your project → Settings → Builds**:
+
+| Setting | Value |
+|---------|--------|
+| Framework preset | **Vite** (or **None** with commands below) |
+| Build command | `npm ci && npm run build` |
+| Build output directory | `dist` |
+| Node.js version | **20** |
+
+`public/` files (including `api/`) are copied to `dist/`, but **Cloudflare Pages does not run PHP** — `/api/apply.php` will not work unless you add a Worker or use a form service. Contact form via Formspree still works from the browser.
+
+After changing `package.json`, **commit, push to GitHub**, then **Retry deployment** in Cloudflare.
+
 ## Troubleshooting “works on my phone, not others”
 
 Always deploy the **latest GitHub Actions artifact** (or a fresh `npm run pack:hostinger`). Mixed old/new `index.html` and `assets/` causes white screens for users without cache.
